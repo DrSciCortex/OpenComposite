@@ -169,21 +169,29 @@ static void init_stream()
 
 		// Try and write to standard location
 		// fall back to exe dir if can't create dir
+		// OPENCOMPOSITE_LOG_DIR overrides it (the launcher keeps logs inside its own tree)
+		string overrideFolder = GetEnv("OPENCOMPOSITE_LOG_DIR");
 #ifdef _WIN32
-		string outputFolder = GetEnv("LOCALAPPDATA");
-		if (!outputFolder.empty())
-			outputFolder = outputFolder + "\\OpenComposite\\logs";
+		string outputFolder = overrideFolder;
+		if (outputFolder.empty()) {
+			outputFolder = GetEnv("LOCALAPPDATA");
+			if (!outputFolder.empty())
+				outputFolder = outputFolder + "\\OpenComposite\\logs";
+		}
 		if (!outputFolder.empty() && makePath(outputFolder))
 			outputFilePath = outputFolder + "\\" + outputFilePath;
 #else
-		string outputFolder = GetEnv("XDG_STATE_HOME");
+		string outputFolder = overrideFolder;
 		if (outputFolder.empty()) {
-			outputFolder = GetEnv("HOME");
+			outputFolder = GetEnv("XDG_STATE_HOME");
+			if (outputFolder.empty()) {
+				outputFolder = GetEnv("HOME");
+				if (!outputFolder.empty())
+					outputFolder = outputFolder + "/.local/state";
+			}
 			if (!outputFolder.empty())
-				outputFolder = outputFolder + "/.local/state";
+				outputFolder = outputFolder + "/OpenComposite/logs";
 		}
-		if (!outputFolder.empty())
-			outputFolder = outputFolder + "/OpenComposite/logs";
 		if (!outputFolder.empty() && makePath(outputFolder))
 			outputFilePath = outputFolder + "/" + outputFilePath;
 #endif
