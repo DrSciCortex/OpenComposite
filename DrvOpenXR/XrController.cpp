@@ -127,6 +127,9 @@ uint32_t XrController::GetStringTrackedDeviceProperty(vr::ETrackedDeviceProperty
 			PROP(vr::Prop_RenderModelName_String, "renderLeftHand");
 		}
 		PROP(vr::Prop_RegisteredDeviceType_String, "oculus/F00BAAF00F_Controller_Left");
+		// Distinct serials: applications key controllers by serial number (Resonite merges two "<unknown>"
+		// controllers into one that flips sides every frame, and then cannot bind its global actions)
+		PROP(vr::Prop_SerialNumber_String, "OpenComposite_Controller_Left");
 		break;
 	}
 	case XCT_RIGHT: {
@@ -137,6 +140,7 @@ uint32_t XrController::GetStringTrackedDeviceProperty(vr::ETrackedDeviceProperty
 			PROP(vr::Prop_RenderModelName_String, "renderRightHand");
 		}
 		PROP(vr::Prop_RegisteredDeviceType_String, "oculus/F00BAAF00F_Controller_Right");
+		PROP(vr::Prop_SerialNumber_String, "OpenComposite_Controller_Right");
 		break;
 	}
 	case XCT_TRACKED_OBJECT:

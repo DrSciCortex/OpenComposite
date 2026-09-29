@@ -63,7 +63,10 @@ OculusTouchInteractionProfile::OculusTouchInteractionProfile()
 		{ "grip/force", "squeeze/value" },
 		{ "grip/value", "squeeze/value" },
 		{ "trigger/click", "trigger/value" },
-		{ "application_menu", "menu" }
+		{ "application_menu", "menu" },
+		// SteamVR's Touch profile names the left menu button "system" (e.g. Resonite binds its dash "start" action
+		// to /user/hand/left/input/system); in OpenXR it is /user/hand/left/input/menu
+		{ "system", "menu" }
 	};
 	// TODO implement the poses through the interaction profile (the raw pose is hard-coded in BaseInput at the moment):
 	// pose/raw
